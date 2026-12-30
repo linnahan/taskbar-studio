@@ -1,0 +1,15 @@
+# Local build outputs and working data
+/target/
+/dist/
+/_work/
+/_research/
+
+# Built hook artifacts (rebuilt from hook/src)
+/hook/TaskbarStudioHook.dll
+/hook/TaskbarStudioHook.dll.*
+/hook/TaskbarStudioHook.pdb
+/hook/inject.exe
+/hook/inject.pdb
+/hook/*.exp
+/hook/*.lib
+*.pdb

@@ -1,0 +1,59 @@
+Taskbar Studio 0.1.4 — 第三方组件、参考来源与许可说明 / Third-Party Notices
+====================================================================
+
+Taskbar Studio 本身：内部自用工具，未附带对外分发许可证；主程序与内置 Hook 的
+Rust 源码为本项目独立编写（参考了下列公开资料的行为与接口约定）。
+
+一、不再随附 7+ Taskbar Tweaker 二进制
+--------------------------------------
+v0.1.3 曾在安装目录的 helper\ 下随附原版 7+ Taskbar Tweaker 5.15.4 作为独立
+“大图标助手”。自 v0.1.4 起该助手已被移除：
+- 安装目录、桌面副本、发行包与数据目录中都不再包含 7+ Taskbar Tweaker.exe、
+  inject.dll 或 helper\ 目录，也不再以任何方式启动该程序或写入其注册表设置。
+- 任务栏大图标（32px）改为本项目自研 Hook：hook\src\lib.rs 编译为
+  TaskbarStudioHook.dll 并内嵌进主程序；仅在用户选择“大图标”时注入
+  explorer.exe 的任务栏线程，停用/退出/核心被结束时还原。
+
+二、学习与参考来源
+------------------
+- 7+ Taskbar Tweaker（Michael Maltsev / Ramen Software，GPLv3）
+  项目页：https://rammichael.com/7-taskbar-tweaker
+  公开源码：https://github.com/7-Taskbar-Tweaker/7-Taskbar
+  本项目在其公开源码与文档中核对过以下行为：
+    * w10_large_icons：在任务栏 UI 线程把 24px 的图标度量改为 32px；
+    * 通过 0x43A 消息触发 Shell 通知刷新，以及任务栏重排需要真实按钮增删；
+    * 快捷键/鼠标交互与系统选项的组织方式。
+  参考其 GPLv3 许可文本随包保留为 GPL-3.0.txt（亦见
+  https://www.gnu.org/licenses/gpl-3.0.txt）。本项目未把 7+ Taskbar Tweaker
+  的二进制或原 C/C++ 源码复制/编译进主程序；内置 Hook 为 Rust 重新实现。
+  如对外分发本软件，请先自行复核与 GPLv3 相关的许可义务。
+
+- TaskbarX（Chris Andriessen，MIT License）
+  项目页：https://github.com/ChrisAnd1998/TaskbarX
+  仅研究其公开源码与功能；主程序用 Rust 独立实现任务栏居中与 Accent 外观；
+  未复制其 VB.NET 源码，也未随附其程序或 DLL。许可参考 _research/TaskbarX/。
+
+- 其他同类思路（仅调研，未使用代码或二进制）
+  * Windhawk 社区的 Force Desktop Icon Spacing 模组（LVM_SETICONSPACING 被
+    Explorer 覆盖的问题及重排触发思路）；
+  * TaskbarSizeStudio（GreEvil-92，Explorer 内 MulDiv 钩子的 36–64px 尝试）；
+  * TranslucentTB、TaskbarXI、ExplorerPatcher 等仅作功能定位对照。
+
+三、Rust 依赖（编译进主程序）
+-----------------------------
+- eframe 0.31、egui 及 egui 生态 crate — MIT OR Apache-2.0（部分组件另有 Zlib 等）
+- windows-sys 0.59、windows 0.62 — MIT OR Apache-2.0
+- serde、serde_json — MIT OR Apache-2.0
+- winresource 0.1.34（仅构建期） — MIT
+完整依赖树与许可可用 `cargo tree` 查看；许可文件位于 Cargo 缓存。
+
+四、Windows 接口与文档
+----------------------
+任务栏窗口结构、DWM Accent、低级鼠标钩子、IAccessible/MSAA、Shell IFolderView2、
+Windows 注册表、ListView 消息、IAT 注入相关 Win32 API 的说明来自 Microsoft
+公开文档与通用系统编程知识；实现代码为本项目独立编写。
+
+五、无担保
+----------
+本软件按“现状”提供，不提供任何明示或暗示担保；修改任务栏、桌面图标与系统
+设置前请阅读软件内的恢复与回滚说明，并保留 registry-backup.json 备份。
