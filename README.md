@@ -177,6 +177,7 @@ TaskbarStudio.exe --legacy-status | --takeover-legacy | --restore-legacy
 
 ## 学习来源与许可
 
+- **License**：Taskbar Studio 自身代码采用 MIT License（Copyright (c) 2026 linnahan），详见仓库根目录 `LICENSE`；第三方组件、参考来源与相关许可见 `THIRD-PARTY-NOTICES.txt`。
 - **TaskbarX**（Chris Andriessen，MIT）：https://github.com/ChrisAnd1998/TaskbarX —— 源码副本在 `_research/TaskbarX/`。
 - **7+ Taskbar Tweaker**（Michael Maltsev / Ramen Software，GPLv3）：https://rammichael.com/7-taskbar-tweaker —— 公开源码 https://github.com/7-Taskbar-Tweaker/7-Taskbar 。v0.1.3 曾用原版 7+TT 5.15.4 作独立大图标助手；**v0.1.4 已不再随附或运行其二进制**，改为本项目自研的内置 Rust Hook（`hook\src\lib.rs`），其行为与常量参考了 7+TT 公开源码（`MulDiv` 24→32、`0x43A` 重载通知、`WS_EX_APPWINDOW` 重排需求、IAT 还原）。`GPL-3.0.txt` 与 `THIRD-PARTY-NOTICES.txt` 随包保留作参考与合规说明；如对外分发，请先自行复核 GPL/许可义务。
 - **同类思路**：Windhawk 的 Force Desktop Icon Spacing / Taskbar Size Studio（GreEvil-92）仅作调研；未采用其代码。

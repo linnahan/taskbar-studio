@@ -1,8 +1,9 @@
 Taskbar Studio 0.1.4 — 第三方组件、参考来源与许可说明 / Third-Party Notices
 ====================================================================
 
-Taskbar Studio 本身：内部自用工具，未附带对外分发许可证；主程序与内置 Hook 的
-Rust 源码为本项目独立编写（参考了下列公开资料的行为与接口约定）。
+Taskbar Studio 本身：MIT License，Copyright (c) 2026 linnahan（详见仓库根目录
+LICENSE）；主程序与内置 Hook 的 Rust 源码为本项目独立编写（参考了下列公开资料
+的行为与接口约定）。
 
 一、不再随附 7+ Taskbar Tweaker 二进制
 --------------------------------------
